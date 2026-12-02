@@ -1,0 +1,37 @@
+<p>
+    Optional rules:
+
+<!--div>
+    <label>
+        <input type="checkbox" name="bid_for_vps">
+        Bid for VPs
+    </label>
+</div-->
+
+<div>
+    <label>
+        <input type="checkbox" name="upgrade_hqs">
+        Conversion of Soviet HQs
+    </label>
+</div>
+
+<div>
+    <label>
+        开局让分 · 苏军：
+        <input type="number" name="vp_handicap_soviet" value="0" min="0" max="200" step="1" size="4">
+        起始胜利分（VP）
+    </label>
+    <br>
+    <label>
+        开局让分 · 德军（轴心）：
+        <input type="number" name="vp_handicap_axis" value="0" min="0" max="200" step="1" size="4">
+        苏军门槛降低
+    </label>
+    <br>
+    <small>
+        两边都填 0 表示公平开局。<br>
+        <b>苏军让分</b>：苏军开局即拥有这么多胜利分（胜利门槛不变，等于起手更接近终点）。<br>
+        <b>德军让分</b>：苏军胜利门槛相应降低这么多（德军占优）。<br>
+        两边同时填写会互相抵消 —— 例如苏军让 10 且德军让 10，等于不让分。
+    </small>
+</div>

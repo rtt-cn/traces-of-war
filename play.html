@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no, interactive-widget=resizes-content, viewport-fit=cover">
+    <meta name="theme-color" content="#444">
+    <meta charset="UTF-8">
+    <title>TRACES OF WAR</title>
+    <link id="favicon" rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="/fonts/fonts.css">
+    <link rel="stylesheet" href="/common/client.css">
+    <link rel="stylesheet" href="world.css">
+    <link rel="stylesheet" href="play.css">
+    <link rel="stylesheet" href="pieces.css">
+    <script defer src="/common/client.js"></script>
+    <script defer src="world.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="hex_map.js"></script>
+    <script defer src="play.js"></script>
+    <!-- 外挂汉化层：默认中文，齿轮里可切回英文。删掉这一行即回到纯英文。 -->
+    <script defer src="zh.js"></script>
+</head>
+<body>
+
+<header>
+	<div id="toolbar">
+		<details>
+			<summary><img src="/images/cog.svg"></summary>
+			<menu>
+				<li><a href="info/rules.html" target="_blank">Rulebook</a>
+				<li><a href="info/player_aid.html" target="_blank">Player Aid</a>
+				<li class="separator">
+				<li><label><input type="checkbox" name="mouse_focus">Mouse-focus</label>
+				<!-- <li><label><input type="checkbox" name="use_nato_symbols">NATO Armor Symbols</label> -->
+				<li class="separator">
+				<li class="title">UI Language / 界面语言
+				<li><label><input type="radio" name="ui_lang" value="zh" checked>中文</label>
+				<li><label><input type="radio" name="ui_lang" value="en">English</label>
+			</menu>
+		</details>
+		<details id="map_editor_menu" hidden>
+			<summary><img src="/images/cog.svg"></summary>
+			<menu>
+				<li onclick="edit_exclusions()" id="edit_exclusions_menu"> Edit Exclusions
+				<li onclick="edit_rough()" id="edit_rough_menu"> Edit Rough Terrain
+				<li onclick="edit_swamp()" id="edit_swamp_menu"> Edit Swamp Terrain
+				<li onclick="edit_cities()" id="edit_cities_menu"> Edit Cities
+				<li onclick="edit_towns()" id="edit_towns_menu"> Edit Towns
+				<li onclick="edit_german_supply()" id="edit_german_supply_menu"> Edit German Supply Sources
+				<li onclick="edit_soviet_supply()" id="edit_soviet_supply_menu"> Edit Soviet Supply Sources
+				<li onclick="edit_breakthrough()" id="edit_breakthrough_menu"> Edit Breakthrough Hexes
+				<li onclick="edit_crossing_points()"> Edit Crossing Points
+				<li class="separator">
+				<li onclick="edit_major_rivers()"> Edit Major Rivers
+				<li onclick="edit_minor_rivers()"> Edit Minor Rivers
+				<li onclick="edit_blocked()"> Edit Blocked Sides
+				<li class="separator">
+				<li onclick="edit_roads()"> Edit Roads
+				<li onclick="edit_railways()"> Edit Railways
+			</menu>
+		</details>
+		<button onclick="toggle_markers_and_pieces()"><img src="/images/earth-asia-oceania.svg"></button>
+	</div>
+</header>
+
+<aside>
+    <div id="roles"></div>
+    <div id="log"></div>
+</aside>
+
+<main data-map-width="3077" data-map-height="2103">
+	<div class="panel-list">
+		<div class="panel" id="available_chits">
+			<div class="panel-head">Available Chits</div>
+			<div class="panel-body"></div>
+		</div>
+		<div class="panel" id="chit_cup">
+			<div class="panel-head">Chit Cup</div>
+			<div class="panel-body"></div>
+		</div>
+		<div class="panel" id="axis_hand">
+			<div class="panel-head">Axis Hand</div>
+			<div class="panel-body"></div>
+		</div>
+		<div class="panel" id="luftwaffe_hand">
+			<div class="panel-head">Available Luftwaffe</div>
+			<div class="panel-body"></div>
+		</div>
+	</div>
+	<div id="map"></div>
+	<br>
+</main>
+
+<footer id="status"></footer>
+
+</body>
+</html>

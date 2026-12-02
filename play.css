@@ -1,0 +1,360 @@
+main { background-color: gray; }
+
+/* COLORS */
+
+:root {
+	--color-light-soviet: rgb(216, 180, 154);
+	--color-light-axis: rgb(187, 189, 172);
+}
+
+#role_Axis { background-color: var(--color-light-axis); }
+#role_Soviet_Union { background-color: var(--color-light-soviet);  }
+#chat_text .Axis { background-color: var(--color-light-axis) }
+#chat_text .Soviet_Union { background-color: var(--color-light-soviet) }
+body.Soviet_Union header.your_turn { background-color: var(--color-light-soviet); }
+body.Axis header.your_turn { background-color: var(--color-light-axis); }
+
+/* Map */
+
+#map {
+	width: 3077px;
+	height: 2104px;
+	background-image: url(images75/map.avif);
+	background-size: 3077px 2104px;
+	align-self: start;
+}
+
+@media (min-resolution:97dpi) {
+#map { background-image: url(images150/map.avif); }
+}
+
+.stack.shadow:before {
+	border-radius: 8px;
+}
+
+/* Log */
+
+#log .h1 { font-weight: bold; padding-top:2px; padding-bottom:2px; text-align: center; margin: 8px 0; }
+#log .h2 { padding-top:2px; padding-bottom:2px; text-align: center; margin: 8px 0; }
+#log .h3 { text-align: center; margin: 8px 0; }
+
+#log .group { margin: 0 8px }
+#log .group.h4 { text-align: center; padding: 0px 2px; margin-top: 8px; text-indent: 0; }
+#log .group.h4.axis { background-color: hsl(68, 10%, 70%); }
+#log .group.h4.soviet { background-color: hsl(27, 37%, 70%); }
+#log .group.axis { background-color: hsl(68, 10%, 90%) }
+#log .group.soviet { background-color: hsl(27, 37%, 90%) }
+
+#log { background-color: floralwhite }
+#log .h1 { background-color: tan }
+#log .h2 { background-color: wheat }
+#log .h3 { background-color: wheat }
+
+#log .h1, .h2, .h3 {
+	font-variant-caps: small-caps;
+	border-top: 1px solid black;
+	border-bottom: 1px solid black;
+}
+
+#log .b {
+	font-weight: bold;
+}
+
+#log .small_br {
+	min-height: 5px;
+	height: 5px;
+}
+
+#log div { padding-left: 20px; text-indent: -12px; }
+#log div.i { padding-left: 32px; text-indent: -12px; padding-top: 0; }
+#log div.ii { padding-left: 44px; text-indent: -12px; padding-top: 0;}
+
+/* Panels */
+
+.panel-list {
+	max-width: 3077px;
+	margin: 0 auto;
+	padding: 8px;
+	gap: 8px;
+	display: grid;
+	grid-template-columns: 1fr 1fr min-content;
+}
+
+#available_chits { grid-column: 1 / 4 }
+#chit_cup { grid-column: 1 }
+#axis_hand { grid-column: 2 }
+#luftwaffe_hand { grid-column: 3 }
+
+.panel {
+	background-color: #0002;
+}
+
+.panel-body {
+	padding: 6px;
+	gap: 8px;
+	justify-content: center;
+	min-height: 56px;
+	min-width: calc(56px * 3 + 8px * 2);
+	border: 3px solid transparent;
+}
+
+.panel-body.action {
+	border: 3px solid lime;
+	background-color: #0f02;
+}
+
+/* Chit boxes */
+
+.layout.chit-pool .chit {
+	margin: -4px;
+}
+
+.layout.chit-pool.tight .chit {
+	margin: -12px;
+}
+
+/* Dice */
+
+#log .dice { background-image: url(/images/die_white_pips.svg) }
+#log .dice.K { background-color: #333; }
+#log .dice.R { background-color: darkred; }
+
+/* Spaces */
+
+.space {
+	box-sizing: border-box;
+	position: absolute;
+	border: 2px solid transparent;
+}
+
+.space.action {
+	border: 2px solid #0ff6;
+	z-index: 200;
+}
+
+/* Hexes */
+
+.hex {
+	box-sizing: border-box;
+	position: absolute;
+	border-radius: 50%;
+	border: 3px solid transparent;
+}
+
+.hex.action {
+	border: 3px solid #0ff6 !important;
+	background-color: #0ff2 !important;
+	box-shadow: 0 0 3px #0008;
+	z-index: 200 !important;
+}
+
+.hex.highlight {
+	border: 5px solid yellow;
+	z-index: 200;
+}
+
+.hex.command_range {
+	background-color: #6604 !important;
+}
+
+.hex.target {
+	border-width: 5px;
+	border-color: #f006;
+	background-color: #f002;
+}
+
+.hex.selected {
+	border-color: #00a6;
+	z-index: 100;
+}
+
+/* Hex Sides */
+
+.side {
+	box-sizing: border-box;
+	position: absolute;
+	border-radius: 5px;
+	border: 5px solid transparent;
+	width: 10px;
+	height: 34px;
+}
+
+.side.highlight {
+	border-color: red;
+	z-index: 100;
+}
+
+.rivers .side.highlight {
+	border-color: #007ec580;
+}
+
+.roads .side {
+	width: 58px;
+	height: 10px;
+}
+
+.roads .side.highlight {
+	border-color: #ffff3aa0;
+}
+
+/* Markers */
+
+.marker {
+	position: absolute;
+	width: 46px;
+	height: 46px;
+	background-repeat: no-repeat;
+	background-image:url(images75/front_3.avif);
+	background-size:602px 809px;
+	border: 1px solid white;
+	border-radius: 4px;
+	background-clip: padding-box;
+}
+
+.marker.turn { background-position:-473px -343px; } /* r6 c8 */
+.marker.vp_x1 { background-position:-538px -343px;} /* r6 c9 */
+.marker.vp_x10 { background-position:-18px -408px; } /* r7 c1 */
+.marker.luftwaffe_offense { background-position:-148px -408px; } /* r7 c3 */
+.marker.luftwaffe_defense { background-position:-278px -408px; } /* r7 c5 */
+.marker.axis_oos { background-position:-18px -538px; } /* r9 c1 */
+.marker.axis_isolated { background-image:url(images75/back_3.avif); background-position:-538px -538px; } /* r9 c1 back */
+.marker.soviet_oos { background-position:-18px -603px; } /* r10 c1 */
+.marker.soviet_isolated { background-image:url(images75/back_3.avif); background-position:-538px -603px; }  /* r10 c1 back */
+.marker.control { background-position:-18px -473px; }  /* r8 c1 */
+.marker.cps_controlled { background-position:-83px -408px; }  /* r7 c2 */
+
+.marker.sco {
+	width: 57px;
+	height: 68px;
+	background-image: url(images75/sco.png);
+	background-size: 57px 68px;
+	border: 0;
+}
+
+.marker.action {
+	box-shadow: 0 0 0 3px lime;
+	z-index: 100;
+}
+
+.marker.selected {
+	box-shadow: 0 0 0 3px cyan;
+	z-index: 100;
+}
+
+.marker.highlight {
+	box-shadow: 0 0 0 3px yellow;
+	z-index: 200;
+}
+
+.chit-pool .marker {
+	position: relative;
+}
+
+@media (min-resolution:97dpi) {
+.marker { background-image:url(images150/front_3.avif) }
+.marker.axis_isolated { background-image:url(images150/back_3.avif) }
+.marker.soviet_isolated { background-image:url(images150/back_3.avif) }
+.marker.sco { background-image: url(images150/sco.png) }
+}
+
+/* Marker Edges */
+.marker.turn { background-color: #C7B275; border-color: #d8c99e #8b7d52 #8b7d52 #d8c99e; box-shadow: 0 0 0 1px #2d0000; }
+.marker.vp_x1 { background-color: #D2AB85; border-color: #e0c4aa #93785d #93785d #e0c4aa; box-shadow: 0 0 0 1px #2d0000; }
+.marker.vp_x10 { background-color: #C89162; border-color: #d9b291 #8c6645 #8c6645 #d9b291; box-shadow: 0 0 0 1px #2d0000; }
+.marker.control { background-color: #F4EFE2; border-color: #f7f4eb #aba79e #aba79e #f7f4eb; box-shadow: 0 0 0 1px #2d0000; }
+.marker.cps_controlled { background-color: #C7B275; border-color: #d8c99e #8b7d52 #8b7d52 #d8c99e; box-shadow: 0 0 0 1px #2d0000; }
+.marker.luftwaffe_offense { background-color: #6A7F88; border-color: #97a5ac #4a595f #4a595f #97a5ac; box-shadow: 0 0 0 1px #2d0000; }
+.marker.luftwaffe_defense { background-color: #6A7F88; border-color: #97a5ac #4a595f #4a595f #97a5ac; box-shadow: 0 0 0 1px #2d0000; }
+.marker.luftwaffe_back { background-color: #6A7F88; border-color: #97a5ac #4a595f #4a595f #97a5ac; box-shadow: 0 0 0 1px #2d0000; }
+.marker.soviet_oos { background-color: #B67954; border-color: #cca187 #7f553b #7f553b #cca187; box-shadow: 0 0 0 1px #2d0000; }
+.marker.soviet_isolated { background-color: #ECD9CA; border-color: #f2e4da #a5988d #a5988d #f2e4da; box-shadow: 0 0 0 1px #2d0000; }
+.marker.axis_oos { background-color: #6A7F88; border-color: #97a5ac #4a595f #4a595f #97a5ac; box-shadow: 0 0 0 1px #2d0000; }
+.marker.axis_isolated { background-color: #D3D7DD; border-color: #e0e3e7 #94979b #94979b #e0e3e7; box-shadow: 0 0 0 1px #2d0000; }
+
+/* Chits */
+
+.chit {
+	width: 52px;
+	height: 52px;
+	background-repeat: no-repeat;
+	border-radius: 50%;
+	border: 1px solid transparent;
+	background-clip: padding-box;
+}
+
+.chit.soviet {
+	background-color: #B67954;
+	border-color: #cca187 #7f553b #7f553b #cca187;
+	box-shadow: 0 0 0 1px #2d0000;
+}
+.chit.german {
+	background-color: #7E8876;
+	border-color: #a5ac9f #585f53 #585f53 #a5ac9f;
+	box-shadow: 0 0 0 1px #2d0000;
+}
+.chit.neutral {
+	background-color: #9e9e9e !important;
+	border-color: #cacaca #747474 #747474 #cacaca !important;
+	box-shadow: 0 0 0 1px #090909 !important;
+}
+
+.chit.action {
+	box-shadow: 0 0 0 3px lime;
+	z-index: 100;
+}
+
+.chit.selected {
+	box-shadow: 0 0 0 3px cyan;
+	z-index: 100;
+}
+
+.chit.highlight {
+	box-shadow: 0 0 0 3px yellow;
+	z-index: 200;
+}
+
+/* Units */
+
+.unit {
+	position: absolute;
+	transition: left 200ms, top 200ms;
+	background-repeat: no-repeat;
+	background-clip: padding-box;
+	width: 46px;
+	height: 46px;
+	border: 1px solid white;
+	border-radius: 4px;
+}
+
+.unit.defender {
+	box-shadow: 0 0 0 1px #000, 0 0 0 4px red !important;
+}
+
+.unit.action {
+	z-index: 200 !important;
+	box-shadow: 0 0 0 1px #000, 0 0 0 4px lime !important;
+}
+
+.unit.selected {
+	box-shadow: 0 0 0 1px #000, 0 0 0 4px cyan !important;
+}
+
+.unit.highlight {
+	box-shadow: 0 0 0 1px #000, 0 0 0 4px yellow !important;
+	z-index: 200;
+}
+
+.unit.soviet { background-color: #B67954; border-color: #cca187 #7f553b #7f553b #cca187; box-shadow: 0 0 0 1px #2d0000; }
+.unit.soviet.guard { background-color: #A45535; border-color: #bf8872 #733c25 #733c25 #bf8872; box-shadow: 0 0 0 1px #2d0000; }
+.unit.axis.german { background-color: #7E8876; border-color: #a5ac9f #585f53 #585f53 #a5ac9f; box-shadow: 0 0 0 1px #2d0000; }
+.unit.axis.romanian { background-color: #908867; border-color: #b1ac95 #655f48 #655f48 #b1ac95; box-shadow: 0 0 0 1px #2d0000; }
+.unit.axis.hungarian { background-color: #6A7F88; border-color: #97a5ac #4a595f #4a595f #97a5ac; box-shadow: 0 0 0 1px #2d0000; }
+
+/* Tips */
+
+.hextip, .unittip {
+	cursor: pointer
+}
+.hextip:hover, .unittip:hover {
+	text-decoration: underline;
+}
